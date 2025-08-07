@@ -5,7 +5,7 @@ import { useState, useRef, useEffect, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, Send, History } from "lucide-react";
+import { Loader2, Send, History, PlusSquare } from "lucide-react";
 import { ChatMessage, type ChatMessageProps } from "./chat-message";
 import { getAiResponse } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
@@ -78,6 +78,10 @@ export function ChatInterface() {
     setIsSummarizing(false);
   };
 
+  const handleNewChat = () => {
+    setMessages([]);
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -137,6 +141,16 @@ export function ChatInterface() {
             aria-label="View chat history"
           >
             {isSummarizing ? <Loader2 className="animate-spin" /> : <History />}
+          </Button>
+          <Button
+            type="button"
+            size="icon"
+            variant="outline"
+            onClick={handleNewChat}
+            disabled={messages.length === 0}
+            aria-label="Start new chat"
+          >
+            <PlusSquare />
           </Button>
         </form>
       </div>
